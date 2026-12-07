@@ -305,7 +305,14 @@ internal static class AssemblyPatch
     private static IEnumerable<TypeDefinition> FlattenFields(TypeDefinition type) => new[] { type }.Concat(type.NestedTypes.SelectMany(FlattenFields));
 
     private static TypeDefinition FindType(IEnumerable<TypeDefinition> types, string name) => types.Single(t => t.FullName == name);
-    private static MethodDefinition FindMethod(TypeDefinition type, PatchAction action) => type.Methods.Single(m => m.Name == action.Get("method") && m.Parameters.Count == int.Parse(action.Get("parameters"), CultureInfo.InvariantCulture));
+    private static MethodDefinition FindMethod(TypeDefinition type, PatchAction action)
+    {
+        var matches = type.Methods.Where(m => m.Name == action.Get("method") &&
+            m.Parameters.Count == int.Parse(action.Get("parameters"), CultureInfo.InvariantCulture));
+        if (action.Selectors.TryGetValue("generic", out var generic))
+            matches = matches.Where(m => m.HasGenericParameters == bool.Parse(generic));
+        return matches.Single();
+    }
     private static OpCode GetOpCode(string name) => (OpCode)(typeof(OpCodes).GetField(name, BindingFlags.Public | BindingFlags.Static)?.GetValue(null) ?? throw new InvalidDataException("未知 IL 操作码：" + name));
 
     private static int? IntegerConstant(Instruction instruction)

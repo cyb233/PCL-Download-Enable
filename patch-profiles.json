@@ -467,6 +467,118 @@
           }
         },
         {
+          "behavior": "ReplaceInstructionRange",
+          "note": "显示主导航中的联机页面入口.",
+          "selectors": {
+            "type": "PCL.PageSetupUI",
+            "method": "HiddenRefresh",
+            "parameters": "0"
+          },
+          "code": [
+            {
+              "opCode": "Callvirt",
+              "operand": "existing:Callvirt:get_BtnTitleSelect2"
+            },
+            {
+              "opCode": "Ldc_I4_0"
+            },
+            {
+              "opCode": "Callvirt",
+              "operand": "existing:Callvirt:set_Visibility"
+            }
+          ],
+          "start": {
+            "member": "get_BtnTitleSelect2"
+          },
+          "end": {
+            "member": "set_Visibility",
+            "inclusive": true
+          }
+        },
+        {
+          "behavior": "ReplaceInstructionRange",
+          "note": "显示设置侧栏中的联机页面入口.",
+          "selectors": {
+            "type": "PCL.PageSetupUI",
+            "method": "HiddenRefresh",
+            "parameters": "0"
+          },
+          "code": [
+            {
+              "opCode": "Callvirt",
+              "operand": "existing:Callvirt:get_ItemLink"
+            },
+            {
+              "opCode": "Ldc_I4_0"
+            },
+            {
+              "opCode": "Callvirt",
+              "operand": "existing:Callvirt:set_Visibility"
+            }
+          ],
+          "start": {
+            "member": "get_ItemLink"
+          },
+          "end": {
+            "member": "set_Visibility",
+            "inclusive": true
+          }
+        },
+        {
+          "behavior": "ReplaceInstructionRange",
+          "note": "取消联机主页面的强制隐藏设置.",
+          "selectors": {
+            "type": "PCL.Settings",
+            "method": "Get",
+            "parameters": "2",
+            "generic": "false"
+          },
+          "code": [
+            {
+              "opCode": "Ldstr",
+              "operand": "str:UiHiddenPageLink"
+            },
+            {
+              "opCode": "Ldc_I4_0"
+            }
+          ],
+          "start": {
+            "opCode": "Ldstr",
+            "operand": "str:UiHiddenPageLink"
+          },
+          "end": {
+            "opCode": "Ldc_I4_1",
+            "inclusive": true
+          }
+        },
+        {
+          "behavior": "ReplaceInstructionRange",
+          "note": "取消联机设置页面的强制隐藏设置.",
+          "selectors": {
+            "type": "PCL.Settings",
+            "method": "Get",
+            "parameters": "2",
+            "generic": "false"
+          },
+          "code": [
+            {
+              "opCode": "Ldstr",
+              "operand": "str:UiHiddenSetupLink"
+            },
+            {
+              "opCode": "Ldc_I4_0"
+            }
+          ],
+          "start": {
+            "opCode": "Ldstr",
+            "operand": "str:UiHiddenSetupLink"
+          },
+          "end": {
+            "opCode": "Ldc_I4_1",
+            "inclusive": true
+          }
+        },
+        {
           "behavior": "ClearParameterConstants",
           "note": "清除旧版单文件程序中引用缺失类型的参数默认常量.",
           "selectors": {
@@ -1110,6 +1222,118 @@
           }
         },
         {
+          "behavior": "ReplaceInstructionRange",
+          "note": "显示主导航中的联机页面入口.",
+          "selectors": {
+            "type": "PCL.PageSetupUI",
+            "method": "HiddenRefresh",
+            "parameters": "0"
+          },
+          "code": [
+            {
+              "opCode": "Callvirt",
+              "operand": "existing:Callvirt:get_BtnTitleSelect2"
+            },
+            {
+              "opCode": "Ldc_I4_0"
+            },
+            {
+              "opCode": "Callvirt",
+              "operand": "existing:Callvirt:set_Visibility"
+            }
+          ],
+          "start": {
+            "member": "get_BtnTitleSelect2"
+          },
+          "end": {
+            "member": "set_Visibility",
+            "inclusive": true
+          }
+        },
+        {
+          "behavior": "ReplaceInstructionRange",
+          "note": "显示设置侧栏中的联机页面入口.",
+          "selectors": {
+            "type": "PCL.PageSetupUI",
+            "method": "HiddenRefresh",
+            "parameters": "0"
+          },
+          "code": [
+            {
+              "opCode": "Callvirt",
+              "operand": "existing:Callvirt:get_ItemLink"
+            },
+            {
+              "opCode": "Ldc_I4_0"
+            },
+            {
+              "opCode": "Callvirt",
+              "operand": "existing:Callvirt:set_Visibility"
+            }
+          ],
+          "start": {
+            "member": "get_ItemLink"
+          },
+          "end": {
+            "member": "set_Visibility",
+            "inclusive": true
+          }
+        },
+        {
+          "behavior": "ReplaceInstructionRange",
+          "note": "取消联机主页面的强制隐藏设置.",
+          "selectors": {
+            "type": "PCL.Settings",
+            "method": "Get",
+            "parameters": "2",
+            "generic": "false"
+          },
+          "code": [
+            {
+              "opCode": "Ldstr",
+              "operand": "str:UiHiddenPageLink"
+            },
+            {
+              "opCode": "Ldc_I4_0"
+            }
+          ],
+          "start": {
+            "opCode": "Ldstr",
+            "operand": "str:UiHiddenPageLink"
+          },
+          "end": {
+            "opCode": "Ldc_I4_1",
+            "inclusive": true
+          }
+        },
+        {
+          "behavior": "ReplaceInstructionRange",
+          "note": "取消联机设置页面的强制隐藏设置.",
+          "selectors": {
+            "type": "PCL.Settings",
+            "method": "Get",
+            "parameters": "2",
+            "generic": "false"
+          },
+          "code": [
+            {
+              "opCode": "Ldstr",
+              "operand": "str:UiHiddenSetupLink"
+            },
+            {
+              "opCode": "Ldc_I4_0"
+            }
+          ],
+          "start": {
+            "opCode": "Ldstr",
+            "operand": "str:UiHiddenSetupLink"
+          },
+          "end": {
+            "opCode": "Ldc_I4_1",
+            "inclusive": true
+          }
+        },
+        {
           "behavior": "ClearParameterConstants",
           "note": "清除旧版单文件程序中引用缺失类型的参数默认常量.",
           "selectors": {
@@ -1146,6 +1370,118 @@
               "opCode": "Ret"
             }
           ]
+        },
+        {
+          "behavior": "ReplaceInstructionRange",
+          "note": "显示主导航中的联机页面入口.",
+          "selectors": {
+            "type": "PCL.PageSetupUI",
+            "method": "HiddenRefresh",
+            "parameters": "0"
+          },
+          "code": [
+            {
+              "opCode": "Callvirt",
+              "operand": "existing:Callvirt:get_BtnTitleSelect2"
+            },
+            {
+              "opCode": "Ldc_I4_0"
+            },
+            {
+              "opCode": "Callvirt",
+              "operand": "existing:Callvirt:set_Visibility"
+            }
+          ],
+          "start": {
+            "member": "get_BtnTitleSelect2"
+          },
+          "end": {
+            "member": "set_Visibility",
+            "inclusive": true
+          }
+        },
+        {
+          "behavior": "ReplaceInstructionRange",
+          "note": "显示设置侧栏中的联机页面入口.",
+          "selectors": {
+            "type": "PCL.PageSetupUI",
+            "method": "HiddenRefresh",
+            "parameters": "0"
+          },
+          "code": [
+            {
+              "opCode": "Callvirt",
+              "operand": "existing:Callvirt:get_ItemLink"
+            },
+            {
+              "opCode": "Ldc_I4_0"
+            },
+            {
+              "opCode": "Callvirt",
+              "operand": "existing:Callvirt:set_Visibility"
+            }
+          ],
+          "start": {
+            "member": "get_ItemLink"
+          },
+          "end": {
+            "member": "set_Visibility",
+            "inclusive": true
+          }
+        },
+        {
+          "behavior": "ReplaceInstructionRange",
+          "note": "取消联机主页面的强制隐藏设置.",
+          "selectors": {
+            "type": "PCL.Settings",
+            "method": "Get",
+            "parameters": "2",
+            "generic": "false"
+          },
+          "code": [
+            {
+              "opCode": "Ldstr",
+              "operand": "str:UiHiddenPageLink"
+            },
+            {
+              "opCode": "Ldc_I4_0"
+            }
+          ],
+          "start": {
+            "opCode": "Ldstr",
+            "operand": "str:UiHiddenPageLink"
+          },
+          "end": {
+            "opCode": "Ldc_I4_1",
+            "inclusive": true
+          }
+        },
+        {
+          "behavior": "ReplaceInstructionRange",
+          "note": "取消联机设置页面的强制隐藏设置.",
+          "selectors": {
+            "type": "PCL.Settings",
+            "method": "Get",
+            "parameters": "2",
+            "generic": "false"
+          },
+          "code": [
+            {
+              "opCode": "Ldstr",
+              "operand": "str:UiHiddenSetupLink"
+            },
+            {
+              "opCode": "Ldc_I4_0"
+            }
+          ],
+          "start": {
+            "opCode": "Ldstr",
+            "operand": "str:UiHiddenSetupLink"
+          },
+          "end": {
+            "opCode": "Ldc_I4_1",
+            "inclusive": true
+          }
         },
         {
           "behavior": "ClearParameterConstants",
