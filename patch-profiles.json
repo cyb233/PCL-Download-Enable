@@ -475,7 +475,7 @@
         }
       ]
     },
-    "[2.99.0.1,99.99.99.99]": {
+    "[2.99.0.1,2.99.1.1)": {
       "format": "assembly",
       "assembly": "Plain Craft Launcher 2",
       "fileNames": [
@@ -1112,6 +1112,44 @@
         {
           "behavior": "ClearParameterConstants",
           "note": "清除旧版单文件程序中引用缺失类型的参数默认常量.",
+          "selectors": {
+            "scope": "assembly"
+          }
+        }
+      ]
+    },
+    "[2.99.1.1,99.99.99.99]": {
+      "format": "assembly",
+      "assembly": "Plain Craft Launcher 2",
+      "fileNames": [
+        "Plain Craft Launcher 2.exe"
+      ],
+      "signature": {
+        "type": "PCL.ModSecret",
+        "member": "get_HasDeveloperKey"
+      },
+      "actions": [
+        {
+          "behavior": "SetMethodReturnValue",
+          "note": "恢复下载和整合包入口所用的功能检查.",
+          "selectors": {
+            "type": "PCL.ModSecret",
+            "method": "get_HasDeveloperKey",
+            "parameters": "0",
+            "firstOpcode": "Ldsfld"
+          },
+          "code": [
+            {
+              "opCode": "Ldc_I4_1"
+            },
+            {
+              "opCode": "Ret"
+            }
+          ]
+        },
+        {
+          "behavior": "ClearParameterConstants",
+          "note": "清除单文件程序中引用缺失类型的参数默认常量.",
           "selectors": {
             "scope": "assembly"
           }

@@ -13,6 +13,7 @@ internal static class AssemblyPatch
         PatchBehavior.SetFieldConstant, PatchBehavior.ReplaceInstructionRange,
         PatchBehavior.ReplaceConstant, PatchBehavior.InsertInstructionSequence,
         PatchBehavior.ReplaceBranch, PatchBehavior.ReplaceMethodBody,
+        PatchBehavior.SetMethodReturnValue,
         PatchBehavior.ClearParameterConstants
     };
 
@@ -30,6 +31,7 @@ internal static class AssemblyPatch
                 case PatchBehavior.InsertInstructionSequence: InsertSequence(types, action); break;
                 case PatchBehavior.ReplaceBranch: ReplaceBranch(types, action); break;
                 case PatchBehavior.ReplaceMethodBody: ReplaceBody(types, action); break;
+                case PatchBehavior.SetMethodReturnValue: SetMethodReturnValue(types, action); break;
                 case PatchBehavior.ClearParameterConstants: ClearParameterConstants(types); break;
                 default: throw new InvalidDataException("未知 PCL 补丁行为：" + action.Behavior);
             }
@@ -52,6 +54,15 @@ internal static class AssemblyPatch
                 continue;
             }
             var method = FindMethod(type, action);
+            if (action.Behavior == PatchBehavior.SetMethodReturnValue)
+            {
+                var expected = action.Code;
+                if (expected.Length != 2 || expected[1].OpCode != "Ret" ||
+                    method.Body.Instructions.Count != 2 || method.Body.ExceptionHandlers.Count != 0 ||
+                    method.Body.Instructions[0].OpCode != GetOpCode(expected[0].OpCode) ||
+                    method.Body.Instructions[1].OpCode != OpCodes.Ret)
+                    throw new InvalidDataException("方法未返回配置指定的值。" );
+            }
             if (action.Behavior == PatchBehavior.ReplaceBranch)
             {
                 var branch = FindPattern(method, action.Start) + action.Start.Offset;
@@ -112,6 +123,19 @@ internal static class AssemblyPatch
         foreach (var instruction in built) method.Body.Instructions.Add(instruction);
         method.Body.ExceptionHandlers.Clear();
         method.Body.MaxStackSize = Math.Max(method.Body.MaxStackSize, 8);
+    }
+
+    private static void SetMethodReturnValue(List<TypeDefinition> types, PatchAction action)
+    {
+        var method = FindMethod(FindType(types, action.Get("type")), action);
+        if (method.ReturnType.MetadataType != MetadataType.Boolean || !method.HasBody ||
+            method.Body.Instructions.Count < 2 ||
+            method.Body.Instructions[0].OpCode.Code.ToString() != action.Get("firstOpcode") ||
+            action.Code.Length != 2 ||
+            (action.Code[0].OpCode != "Ldc_I4_0" && action.Code[0].OpCode != "Ldc_I4_1") ||
+            action.Code[1].OpCode != "Ret")
+            throw new InvalidDataException("方法体结构与配置不符。" );
+        ReplaceBody(types, action);
     }
 
     private static void ReplaceRange(List<TypeDefinition> types, PatchAction action)
